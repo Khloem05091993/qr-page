@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Payment</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      margin-top: 50px;
+    }
+    #timer {
+      font-size: 24px;
+      margin-top: 20px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Scan QR Code to Pay</h2>
+
+<!-- QR Code -->
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=YOUR_PAYMENT_LINK" />
+
+<div id="timer">Time left: 30s</div>
+
+<script>
+  let timeLeft = 30;
+  let timer = document.getElementById("timer");
+
+  let countdown = setInterval(() => {
+    timeLeft--;
+    timer.innerHTML = "Time left: " + timeLeft + "s";
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      window.location.href = "https://your-homepage-link.com";
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
